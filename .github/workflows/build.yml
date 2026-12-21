@@ -491,6 +491,10 @@ jobs:
 
       - name: Build the debug APK
         working-directory: android
+        env:
+          # audiopus_sys bundles an older Opus CMake project whose minimum
+          # policy version is below 3.5; CMake 4.x requires this override.
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
